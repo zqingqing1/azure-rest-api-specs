@@ -1419,6 +1419,9 @@
           "items": {
             "$ref": "#/definitions/ErrorModel"
           },
+          "x-ms-identifiers": [
+            "code"
+          ],
           "readOnly": true
         },
         "message": {
@@ -1540,7 +1543,10 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/Operation"
-          }
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
         }
       }
     },
@@ -1613,7 +1619,10 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/OperationMetaLogSpecification"
-          }
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
         },
         "metricSpecifications": {
           "description": "metric specifications for the operation",
@@ -1621,7 +1630,10 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/OperationMetaMetricSpecification"
-          }
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
         }
       }
     },
@@ -1639,7 +1651,10 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/DimensionProperties"
-          }
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
         },
         "displayDescription": {
           "description": "description of the metric",
@@ -1972,6 +1987,9 @@
       "description": "The name of the account.",
       "required": true,
       "type": "string",
+      "maxLength": 63,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$",
       "x-ms-parameter-location": "method"
     }
   },
